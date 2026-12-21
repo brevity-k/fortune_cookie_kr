@@ -142,8 +142,9 @@ ${existingMessages.map((m) => `- ${m}`).join('\n')}
 
   const response = await withRetry(() =>
     client.messages.create({
-      model: 'claude-sonnet-4-5-20250929',
-      max_tokens: 8192,
+      model: 'claude-sonnet-5-6',
+      max_tokens: 16000,
+      output_config: { effort: 'low' },
       messages: [{ role: 'user', content: prompt }],
     })
   );
